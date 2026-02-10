@@ -1,4 +1,4 @@
-export const cart = [{
+export let cart = [{
     productid:'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
     quantity:2,
 },{
@@ -27,3 +27,15 @@ export function addtocart(productId) {
         });
     }
 }
+
+
+export function removecart(productID){
+    const newcart=[];
+
+    cart.forEach((cartitem) => {
+        if ((cartitem.productid) !== productID){
+            newcart.push(cartitem);
+    }
+    });
+  cart=newcart;
+};
