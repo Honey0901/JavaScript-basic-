@@ -1,5 +1,6 @@
 import {cart, removecart} from '../data/cart.js';
 import { products } from '../data/products.js';
+console.log(dayjs);
 
 let cartsummaryHTML='';
 
