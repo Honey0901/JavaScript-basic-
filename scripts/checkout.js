@@ -1,8 +1,13 @@
-import {cart, removecart} from '../data/cart.js';
+import { cart, removecart } from '../data/cart.js';
 import { products } from '../data/products.js';
-console.log(dayjs);
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+import { deliveryoption } from '../data/deliveryoptions.js';
 
-let cartsummaryHTML='';
+const today = dayjs();
+const deliverydate = today.add(7, 'days');
+console.log(deliverydate.format('dddd,MMMM D'));
+
+let cartsummaryHTML = '';
 
 cart.forEach((cartitem) => {
 
@@ -11,19 +16,38 @@ cart.forEach((cartitem) => {
     let matchingProduct;
 
     products.forEach((product) => {
-        if (product.id === productId){
-            matchingProduct=product;
+        if (product.id === productId) {
+            matchingProduct = product;
         }
     })
 
-    console.log(matchingProduct);
-    
-    cartsummaryHTML+=
+    const deliveryoptionid = cartitem.
+        deliveryoptionid;
+
+    let deliveryoptions;
+
+    deliveryoption.forEach((option) => {
+        if (option.id === deliveryoptionid) {
+            deliveryoptions = option;
+        }
+    });
+
+    const today = dayjs();
+    const deliverydate = today.add(
+        deliveryoption.deliveryDays,
+        'days'
+    );
+    const dateString = deliverydate.format(
+        'dddd,MMMM D'
+    );
+
+
+    cartsummaryHTML +=
         `
     <div class="cart-item-container 
     js-cart-${matchingProduct.id}">
             <div class="delivery-date">
-              Delivery date: Tuesday, June 21
+              Delivery date: ${dateString}
             </div>
 
             <div class="cart-item-details-grid">
@@ -35,7 +59,7 @@ cart.forEach((cartitem) => {
                   ${matchingProduct.name}
                 </div>
                 <div class="product-price">
-                  $${(matchingProduct.priceCents/100).toFixed(2)}
+                  $${(matchingProduct.priceCents / 100).toFixed(2)}
                 </div>
                 <div class="product-quantity">
                   <span>
@@ -52,46 +76,9 @@ cart.forEach((cartitem) => {
               </div>
 
               <div class="delivery-options">
-                <div class="delivery-options-title">
-                  Choose a delivery option:
-                </div>
-                <div class="delivery-option">
-                  <input type="radio" checked
-                    class="delivery-option-input"
-                    name="delivery-option-${matchingProduct.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                      FREE Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${matchingProduct.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                      $4.99 - Shipping
-                    </div>
-                  </div>
-                </div>
-                <div class="delivery-option">
-                  <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${matchingProduct.id}">
-                  <div>
-                    <div class="delivery-option-date">
-                      Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                      $9.99 - Shipping
-                    </div>
+                
+               ${deliveryoptionHTML(matchingProduct,
+            cartitem)}
                   </div>
                 </div>
               </div>
@@ -100,19 +87,66 @@ cart.forEach((cartitem) => {
     `;
 });
 
-document.querySelector('.js-order-summary').innerHTML=cartsummaryHTML;
+function deliveryoptionHTML(matchingProduct, cartitem) {
+    let html = '';
 
-document.querySelectorAll('.js-delete-link')
-.forEach((link) => {
-    link.addEventListener('click',()=> {
-        const productId=link.dataset.productId;
-        removecart(productId);
+    deliveryoption.forEach((deliveryoption) => {
+        const today = dayjs();
 
-
-        const container=document.querySelector(
-          `.js-cart-${productId}`
+        const deliverydate = today.add(
+            deliveryoption.deliveryDays,
+            'days'
         );
-            container.remove();
+        const dateString = deliverydate.format(
+            'dddd,MMMM D'
+        );
+
+
+        const priceSrting = deliveryoption.priceCents
+            === 0
+            ? 'Free'
+            : `$ ${(deliveryoption.priceCents / 100).toFixed(2)}`;
+
+        const ischecked = deliveryoption.id
+            === cartitem.deliveryoptionid;
+        html +=
+            ` 
+        <div class="delivery-options">
+                <div class="delivery-options-title">
+                  Choose a delivery option:
+                </div>
+                <div class="delivery-option">
+                  <input type="radio" 
+                  ${ischecked ? 'checked' : ''}
+                    class="delivery-option-input"
+                    name="delivery-option-${matchingProduct.id}">
+                  <div>
+                    <div class="delivery-option-date">
+                     ${dateString}
+                    </div>
+                    <div class="delivery-option-price">
+                      ${priceSrting} Shipping
+                    </div>
+                  </div>
+                </div>`
     });
 
-});
+    return html;
+}
+
+document.querySelector('.js-order-summary').innerHTML = cartsummaryHTML;
+
+document.querySelectorAll('.js-delete-link')
+    .forEach((link) => {
+        link.addEventListener('click', () => {
+            const productId = link.dataset.productId;
+            removecart(productId);
+
+
+            const container = document.querySelector(
+                `.js-cart-${productId}`
+            );
+            container.remove();
+        });
+
+    });
