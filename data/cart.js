@@ -55,3 +55,16 @@ export function removecart(productId){
   cart=newcart;
   savetostorage();
 };
+
+export function updatedelivery(productId,deliveryoptionid){
+     let matchingItem;
+
+
+    cart.forEach((cartitem) => {
+        if (productId === cartitem.productId) {
+            matchingItem = cartitem;
+        }
+    });
+    matchingItem.deliveryoptionid= deliveryoptionid;
+    savetostorage();
+}

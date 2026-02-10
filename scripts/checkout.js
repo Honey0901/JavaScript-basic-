@@ -1,4 +1,4 @@
-import { cart, removecart } from '../data/cart.js';
+import { cart, removecart, updatedelivery } from '../data/cart.js';
 import { products } from '../data/products.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryoption } from '../data/deliveryoptions.js';
@@ -106,12 +106,14 @@ function deliveryoptionHTML(matchingProduct, cartitem) {
             === 0
             ? 'Free'
             : `$ ${(deliveryoption.priceCents / 100).toFixed(2)}`;
-
+ 
         const ischecked = deliveryoption.id
             === cartitem.deliveryoptionid;
         html +=
             ` 
-        <div class="delivery-options">
+        <div class="delivery-options js-delviery-option
+        data-product-id="${matchingProduct.id}"
+        date-delivery-id="${deliveryoption.id}">
                 <div class="delivery-options-title">
                   Choose a delivery option:
                 </div>
@@ -149,4 +151,13 @@ document.querySelectorAll('.js-delete-link')
             container.remove();
         });
 
+    });
+
+document.querySelectorAll('.js-delviery-option')
+    .forEach((element) => {
+        element.addEventListener('click',() =>{
+            const{productId,deliveryoptionid} = element.dataset;
+            updatedelivery(productId,deliveryoptionid);
+        });
+    
     });
