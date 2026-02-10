@@ -4,7 +4,7 @@ import { products } from '../data/products.js';
 let cartsummaryHTML='';
 cart.forEach((cartitem) => {
 
-    const productID = cartitem.productid;
+    const productID = cartitem.productId;
 
     let matchingProduct;
 
@@ -104,7 +104,6 @@ document.querySelectorAll('.js-delete-link')
     link.addEventListener('click',()=> {
         const productId=link.dataset.productId;
         removecart(productId);
-        console.log(cart);
     });
 
 });
