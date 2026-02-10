@@ -29,11 +29,11 @@ export function addtocart(productId) {
 }
 
 
-export function removecart(productID){
+export function removecart(productId){
     const newcart=[];
 
     cart.forEach((cartitem) => {
-        if ((cartitem.productid) !== productID){
+        if ((cartitem.productId) !== productId){
             newcart.push(cartitem);
     }
     });

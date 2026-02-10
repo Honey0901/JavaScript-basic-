@@ -4,12 +4,12 @@ import { products } from '../data/products.js';
 let cartsummaryHTML='';
 cart.forEach((cartitem) => {
 
-    const productID = cartitem.productId;
+    const productId = cartitem.productId;
 
     let matchingProduct;
 
     products.forEach((product) => {
-        if (product.id === productID){
+        if (product.id === productId){
             matchingProduct=product;
         }
     })
@@ -18,7 +18,8 @@ cart.forEach((cartitem) => {
     
     cartsummaryHTML+=
         `
-    <div class="cart-item-container">
+    <div class="cart-item-container 
+    js-cart-${matchingProduct.id}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
@@ -104,6 +105,12 @@ document.querySelectorAll('.js-delete-link')
     link.addEventListener('click',()=> {
         const productId=link.dataset.productId;
         removecart(productId);
+
+
+        const container=document.querySelector(
+          `.js-cart-${productId}`
+        );
+            container.remove();
     });
 
 });
