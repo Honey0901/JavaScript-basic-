@@ -5,7 +5,8 @@ import { deliveryoption } from '../data/deliveryoptions.js';
 
 const today = dayjs();
 const deliverydate = today.add(7, 'days');
-console.log(deliverydate.format('dddd,MMMM D'));
+
+function rendeOderSummary(){
 
 let cartsummaryHTML = '';
 
@@ -158,6 +159,10 @@ document.querySelectorAll('.js-delviery-option')
         element.addEventListener('click',() =>{
             const{productId,deliveryoptionid} = element.dataset;
             updatedelivery(productId,deliveryoptionid);
+            rendeOderSummary();
         });
     
     });
+}
+
+rendeOderSummary();
