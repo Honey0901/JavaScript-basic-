@@ -2,6 +2,7 @@ import {cart, removecart} from '../data/cart.js';
 import { products } from '../data/products.js';
 
 let cartsummaryHTML='';
+
 cart.forEach((cartitem) => {
 
     const productId = cartitem.productId;
