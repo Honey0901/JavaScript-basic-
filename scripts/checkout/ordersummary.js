@@ -11,7 +11,7 @@ console.log(deliveryDate.format('dddd,MMMM D'));
 
 
 
-export function renderOrderSummary(){
+export function renderOrderSummary() {
     let cartsummaryHTML = '';
 
     cart.forEach((cartitem) => {
@@ -22,9 +22,9 @@ export function renderOrderSummary(){
 
         const deliveryoptionid = cartitem.deliveryoptionid;
 
-        const deliveryoption=getdeliveryoption(deliveryoptionid);
+        const deliveryoption = getdeliveryoption(deliveryoptionid);
 
-    const today = dayjs();
+        const today = dayjs();
         const deliveryDate = today.add(
             deliveryoption.deliveryDays,
             'days'
@@ -96,7 +96,7 @@ export function renderOrderSummary(){
                 === 0
                 ? 'Free'
                 : `$ ${(deliveryoption.priceCents / 100).toFixed(2)}`;
-    
+
             const ischecked = deliveryoption.id
                 === cartitem.deliveryoptionid;
             html +=
@@ -146,13 +146,13 @@ export function renderOrderSummary(){
 
     document.querySelectorAll('.delivery-option-input')
         .forEach((element) => {
-            element.addEventListener('click',(e) =>{
-                const{productId,deliveryOptionId} = element.dataset;
-                updatedelivery(productId,deliveryOptionId);
+            element.addEventListener('click', (e) => {
+                const { productId, deliveryOptionId } = element.dataset;
+                updatedelivery(productId, deliveryOptionId);
                 renderOrderSummary();
                 renderpaymentSummary();
             });
-        
+
         });
 }
 
