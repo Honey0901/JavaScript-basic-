@@ -1,7 +1,7 @@
 import { cart, removecart, updatedelivery } from '../../data/cart.js';
 import { products, getproduct } from '../../data/products.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliveryoptions } from '../../data/deliveryoptions.js';
+import { deliveryoptions, getdeliveryoption } from '../../data/deliveryoptions.js';
 
 const today = dayjs();
 const deliveryDate = today.add(7, 'days');
@@ -18,17 +18,9 @@ export function renderOrderSummary(){
 
         const matchingProduct = getproduct(productId);
 
-        const deliveryOptionid = cartitem.deliveryoptionid;
+        const deliveryoptionid = cartitem.deliveryoptionid;
 
-        let deliveryoption;
-
-        deliveryoptions.forEach((option) => {
-
-            if (option.id === deliveryOptionid) {
-                deliveryoption = option;
-            }
-        });
-
+        const deliveryoption=getdeliveryoption(deliveryoptionid);
 
     const today = dayjs();
         const deliveryDate = today.add(
