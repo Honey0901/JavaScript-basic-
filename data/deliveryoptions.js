@@ -1,4 +1,4 @@
-export const deliveryoption=[{
+export const deliveryoptions=[{
     id:'1',
     deliveryDays:7,
     priceCents:0

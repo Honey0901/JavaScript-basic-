@@ -1,3 +1,6 @@
-import { renderOderSummary } from "./checkout/ordersummary.js";
+import {  renderOrderSummary } from "./checkout/ordersummary.js";
+import {renderpaymentSummary} from "./checkout/paymentSummary.js";
 
-renderOderSummary();
+
+renderOrderSummary();
+renderpaymentSummary();
